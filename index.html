@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EXTRATERRESTRIAL_SIGNAL</title>
+    <style>
+        /* CRUNCHY LO-FI STYLING */
+        body {
+            background-color: #020502;
+            margin: 0;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+            font-family: 'Courier New', Courier, monospace;
+            /* Crunch opening animation */
+            animation: crunchOpen 0.6s cubic-bezier(0.23, 1, 0.32, 1);
+        }
+
+        @keyframes crunchOpen {
+            0% { transform: scaleX(0) scaleY(0.01); filter: brightness(5) contrast(3); }
+            50% { transform: scaleX(1.1) scaleY(0.02); }
+            100% { transform: scaleX(1) scaleY(1); filter: brightness(1) contrast(1); }
+        }
+
+        /* CRT SCANLINE EFFECT */
+        body::after {
+            content: " ";
+            position: absolute;
+            top: 0; left: 0; bottom: 0; right: 0;
+            background: linear-gradient(rgba(18, 16, 16, 0) 50%, rgba(0, 0, 0, 0.25) 50%), 
+                        linear-gradient(90deg, rgba(255, 0, 0, 0.06), rgba(0, 255, 0, 0.02), rgba(0, 0, 255, 0.06));
+            background-size: 100% 4px, 3px 100%;
+            pointer-events: none;
+            z-index: 10;
+        }
+
+        /* THE ALIEN FACE */
+        .alien-head {
+            width: 320px;
+            height: 420px;
+            background: radial-gradient(circle at 50% 40%, #2e4a2e, #0a150a);
+            border-radius: 50% 50% 45% 45%;
+            position: relative;
+            box-shadow: 0 0 50px rgba(0,0,0,0.9) inset;
+            border: 1px solid #1a2a1a;
+        }
+
+        .eye-socket {
+            position: absolute;
+            top: 110px;
+            width: 90px;
+            height: 140px;
+            background: #000;
+            border-radius: 50%;
+            overflow: hidden;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .left { left: 45px; transform: rotate(-15deg); }
+        .right { right: 45px; transform: rotate(15deg); }
+
+        .pupil {
+            width: 35px;
+            height: 60px;
+            background: #62ff62;
+            border-radius: 50%;
+            filter: blur(1px);
+            box-shadow: 0 0 20px #209920;
+            transition: transform 0.05s linear;
+        }
+
+        /* VIGNETTE */
+        .vignette {
+            position: fixed;
+            top:0; left:0; width:100%; height:100%;
+            background: radial-gradient(circle, transparent 40%, black 150%);
+            pointer-events: none;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="vignette"></div>
+
+    <div class="alien-head">
+        <div class="eye-socket left">
+            <div class="pupil" id="pupilL"></div>
+        </div>
+        <div class="eye-socket right">
+            <div class="pupil" id="pupilR"></div>
+        </div>
+    </div>
+
+    <script>
+        const pupils = document.querySelectorAll('.pupil');
+
+        document.addEventListener('mousemove', (event) => {
+            pupils.forEach(pupil => {
+                const rect = pupil.parentElement.getBoundingClientRect();
+                const eyeX = rect.left + rect.width / 2;
+                const eyeY = rect.top + rect.height / 2;
+
+                // Angle between mouse and eye center
+                const angle = Math.atan2(event.clientY - eyeY, event.clientX - eyeX);
+                
+                // Distance to move (keep it inside the socket)
+                const distance = 25; 
+                const moveX = Math.cos(angle) * distance;
+                const moveY = Math.sin(angle) * distance;
+
+                pupil.style.transform = `translate(${moveX}px, ${moveY}px)`;
+            });
+        });
+    </script>
+</body>
+</html>
